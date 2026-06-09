@@ -1,0 +1,42 @@
+server:
+  listen_addr: ":8443"
+  ws_path: "/relay"
+  read_timeout: 30s
+  write_timeout: 30s
+  max_message_size: 10485760
+  max_concurrent_connections: 10000
+  rate_limit_tokens: 100
+  rate_limit_refill_per_sec: 50
+  max_user_id_length: 256
+  max_token_length: 1024
+  max_msg_ids_per_ack: 200
+
+storage:
+  data_dir: "./data/messages"
+  max_memory_queue_size: 10000
+  fsync_on_write: true
+  max_ciphertext_size: 8388608
+  max_outer_tag_size: 256
+  max_envelope_json_size: 10485760
+
+cleanup:
+  default_ttl: 86400s
+  sweep_interval: 60s
+  shred_passes: 3
+  batch_size: 500
+
+handshake:
+  max_state_ttl: 120s
+  ephemeral_key_rotation: 3600s
+  max_payload_size: 65536
+  max_handshakes_per_initiator: 256
+
+logging:
+  level: "warn"
+  enable_file: false
+  redact_payload_fields:
+    - "ciphertext"
+    - "iv"
+    - "tag"
+    - "ephemeral_pubkey"
+    - "signature"
